@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { router } from "expo-router";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { Card, Text } from "react-native-paper";
 
@@ -7,16 +8,17 @@ export default function HomeScreen() {
     <View style={styles.container}>
       <Text variant="headlineMedium" style={styles.title}>Start Chat With AI</Text>
       
-      <TouchableOpacity activeOpacity={0.5}>
+      <TouchableOpacity activeOpacity={0.5} onPress={() => router.push('/chat')}>
         <Card style={styles.card} mode="elevated">
           <Card.Content style={styles.cardContent}>
             <Image
               style={styles.cardImage}
-              source={require("@/assets/images/chatgpt_logo.svg")}
+              source={require("@/assets/images/deepseek_logo.png")}
+              contentFit="contain"
             />
 
             <Text variant="titleMedium" style={styles.text}>
-              ChatGPT
+              Deepseek
             </Text>
           </Card.Content>
         </Card>

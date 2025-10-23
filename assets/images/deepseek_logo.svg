@@ -1,0 +1,22 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <!-- Simple Whale Body -->
+  <path d="M 30 60 
+           Q 50 30, 70 60 
+           Q 90 90, 70 90 
+           Q 50 90, 30 60 Z" 
+        fill="#0066CC" 
+        stroke="#004499" 
+        stroke-width="2"/>
+  
+  <!-- Tail -->
+  <path d="M 70 60 
+           L 85 45 
+           L 85 75 
+           Z" 
+        fill="#0066CC" 
+        stroke="#004499" 
+        stroke-width="2"/>
+  
+  <!-- Eye -->
+  <circle cx="55" cy="55" r="2" fill="white"/>
+</svg>

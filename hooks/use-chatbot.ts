@@ -1,46 +1,67 @@
-import { useCallback, useEffect, useState } from 'react';
-import { GiftedChat, IMessage } from 'react-native-gifted-chat';
-import { getBotReply } from '../services/chatbotService';
+import { sendMessagetoBotApi } from "@/services/chatbotService";
+import { InferenceClient } from "@huggingface/inference";
+import { useState } from "react";
 
-export function useChatBot() {
-  const [messages, setMessages] = useState<IMessage[]>([]);
+export interface ChatMessage {
+  id: string;
+  text: string;
+  fromBot: boolean;
+}
 
-  useEffect(() => {
-    setMessages([
-      {
-        _id: 1,
-        text: 'Hi there! 👋 I’m your assistant. How can I help you today?',
-        createdAt: new Date(),
-        user: {
-          _id: 2,
-          name: 'ChatBot',
-          avatar: 'https://i.pravatar.cc/150?img=3',
+export function useChatbot(model?: string) {
+  const modelValid = !!model && model.trim().length > 0;
+  const [messages, setMessages] = useState<ChatMessage[]>([
+    modelValid
+      ? {
+          id: "1",
+          text: `Hello! I'm ChatBot 🤖 using ${model} model`,
+          fromBot: true,
+        }
+      : {
+          id: "1",
+          text: "⚠️ Error: Missing or invalid model configuration.",
+          fromBot: true,
         },
-      },
-    ]);
-  }, []);
+  ]);
 
-  const onSend = useCallback(async (newMessages: IMessage[] = []) => {
-    setMessages((prev) => GiftedChat.append(prev, newMessages));
+  const [input, setInput] = useState("");
+  const client = new InferenceClient(process.env.EXPO_PUBLIC_HF_TOKEN);
 
-    const userText = newMessages[0]?.text ?? '';
-    const reply = await getBotReply(userText);
+  async function sendMessage() {
+    if (!modelValid) return;
+    if (!input.trim()) return;
 
-    const botMessage: IMessage = {
-      _id: Math.random().toString(36).substring(7),
-      text: reply,
-      createdAt: new Date(),
-      user: {
-        _id: 2,
-        name: 'ChatBot',
-        avatar: 'https://i.pravatar.cc/150?img=3',
-      },
+    const newMsg: ChatMessage = {
+      id: Date.now().toString(),
+      text: input,
+      fromBot: false,
     };
+    setMessages((prev) => [newMsg, ...prev]);
+    setInput("");
 
-    setTimeout(() => {
-      setMessages((prev) => GiftedChat.append(prev, [botMessage]));
-    }, 600);
-  }, []);
+    const chatCompletion = await sendMessagetoBotApi(client, model, input);
+    if (chatCompletion) {
+      const botReply = chatCompletion.choices[0].message.content;
 
-  return { messages, onSend };
+      setMessages((prev) => [
+        {
+          id: Date.now().toString(),
+          text: botReply ?? "Error Fetching Response",
+          fromBot: true,
+        },
+        ...prev,
+      ]);
+    } else {
+      setMessages((prev) => [
+        {
+          id: Date.now().toString(),
+          text: "Failed to connect to chatbot service",
+          fromBot: true,
+        },
+        ...prev,
+      ]);
+    }
+  }
+
+  return { messages, input, setInput, sendMessage, modelValid };
 }

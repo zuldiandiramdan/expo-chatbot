@@ -1,10 +1,25 @@
-export async function getBotReply(userMessage: string): Promise<string> {
-  const msg = userMessage.toLowerCase().trim();
+import { InferenceClient } from "@huggingface/inference";
+import type { ChatCompletionOutput } from "@huggingface/tasks";
 
-  if (msg.includes('hello') || msg.includes('hi')) return 'Hey there! 👋';
-  if (msg.includes('help')) return 'Sure! What do you need help with?';
-  if (msg.includes('time')) return `It’s ${new Date().toLocaleTimeString()}`;
-  if (msg.includes('bye')) return 'Goodbye! 👋 Take care!';
+export async function sendMessagetoBotApi(
+  client: InferenceClient,
+  model: string | undefined,
+  userInput: string | undefined
+): Promise<ChatCompletionOutput | null> {
+  try {
+    const chatCompletion = await client.chatCompletion({
+      model,
+      messages: [
+        {
+          role: "user",
+          content: userInput,
+        },
+      ],
+    });
 
-  return 'Sorry, I didn’t understand that 🤔';
+    return chatCompletion;
+  } catch (error) {
+    console.error("Error calling chatbot API:", error);
+    return null;
+  }
 }

@@ -1,50 +1,49 @@
-# Welcome to your Expo app 👋
+# 🤖 Chatbot App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A mobile **AI Chatbot** built using **React**, **Expo**, and **Hugging Face** — currently powered by **DeepSeek** as the language model.
 
-## Get started
+---
 
-1. Install dependencies
+## 🧠 Overview
+
+This project is a cross-platform chatbot application designed for simplicity, portability, and flexibility.  
+It connects to **Hugging Face Inference API** to send and receive messages from various LLMs — currently configured to use **DeepSeek**.
+
+---
+
+## 🚀 Tech Stack
+
+| Technology | Purpose |
+|-------------|----------|
+| **React + Expo** | Frontend framework for building cross-platform mobile apps (iOS & Android). |
+| **Hugging Face API** | Provides access to language models via API calls. |
+| **DeepSeek Model** | The current default model for generating chatbot responses. |
+
+---
+
+## 📱 Features
+
+- 🧩 Modular structure for handling chat messages and models  
+- 💬 Real-time conversation flow  
+- ⚡ Minimal, responsive UI with **React Native Paper**  
+- 🔄 Easily switch or extend models through Hugging Face  
+- 📦 Expo for fast development and preview  
+
+---
+## ⚙️ Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/chatbot-app.git
+   cd chatbot-app
+2. **Install dependencies**
 
    ```bash
    npm install
-   ```
-
-2. Start the app
-
+3. **Set up environment variables**
+Create a .env.local file in the root directory:
+   ```bash
+   HUGGINGFACE_API_KEY=your_huggingface_api_key
+4. **Run the app**
    ```bash
    npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
